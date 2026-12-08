@@ -5,17 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Secure, always-on data centre colocation and connectivity.">
 <title>PWSG – Infrastructure that never sleeps</title>
+<script>
+/* Theme + loader state, set before first paint so there is no flash */
+(function(){try{
+  if(localStorage.getItem('pwsg-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');
+  if(!sessionStorage.getItem('pwsg-loaded'))document.documentElement.classList.add('preload');
+}catch(e){}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body><header class="nav" id="nav"><div class="container">
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div id="preloader" aria-hidden="true"><div class="preload-inner"><img src="assets/logo.png" alt=""><div class="loader-bar"><i></i></div></div></div>
+<header class="nav" id="nav"><div class="container">
 <a href="index.html" class="logo" aria-label="PWSG home"><img src="assets/logo.png" alt="PWSG DC logo"></a>
-<button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" id="menuBtn"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<div class="nav-right">
 <ul id="menu"><li><a href="index.html" aria-current="page">Home</a></li><li><a href="connect.html" class="btn btn-primary btn-md" style="color:#fff">Connect with Us &rarr;</a></li></ul>
+<button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+<button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" id="menuBtn" aria-controls="menu"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div>
 </div></header>
-<main>
+<main id="main" tabindex="-1">
 <section class="hero"><div class="container">
 <div class="hero-copy"><span class="status"><i></i>All systems operational</span>
 <h1>Data Centres<br><span class="green">built for the way you grow</span></h1>
@@ -80,6 +94,16 @@
       <a href="connect.html" class="btn btn-primary btn-md">Talk to us</a>
     </div>
   </section></div>
+<section class="faq" id="faq"><div class="container">
+<span class="eyebrow reveal">FAQ</span>
+<h2 class="reveal">Frequently asked questions</h2>
+<div class="faq-list reveal" data-d="1">
+<details><summary>What services does PWSG provide?</summary><p>We provide data centre development, engineering, procurement, construction and commissioning (EPCC), and facility management and maintenance support services.</p></details>
+<details><summary>Do you provide support outside office hours?</summary><p>Yes. Our facility management and maintenance team offers 24/7 support with fast response, backed by smart monitoring to help prevent downtime.</p></details>
+<details><summary>How do I arrange a facility tour or request a quote?</summary><p>Use the <a class="link" href="connect.html">Connect page</a>, choose "Book a facility tour" or the service you need, and send us a message. Our team will reply within one working day.</p></details>
+<details><summary>Which certifications does PWSG hold?</summary><p>Our facility design is Tier III certified, and our quality management system is ISO 9001 certified.</p></details>
+<details><summary>Where are you located?</summary><p>12J, Jalan Tandang, Seksyen 51, 46050 Petaling Jaya, Selangor Darul Ehsan, Malaysia.</p></details>
+</div></div></section>
 <section class="cta"><div class="container"><div><h2 class="reveal">Ready to move your infrastructure?</h2><p class="body-2 muted reveal" data-d="1">Tell us what you need and we will arrange a tour.</p></div><a href="connect.html" class="btn btn-primary reveal" data-d="2">Connect with us</a></div></section>
 </main>
 <footer><div class="container foot-grid">
@@ -87,6 +111,7 @@
 <div><h5>Pages</h5><a href="index.html">Home</a><a href="connect.html">Connect with us</a></div>
 <div><h5>Contact</h5><p>12J, Jalan Tandang, Seksyen 51 46050 Petaling Jaya, Selangor Darul Ehsan, Malaysia.</p><p>+60 3-7781 2908</p><p>pwsg@pwsg.com.my</p></div>
 </div><div class="container foot-bar"><span>&copy; 2026 PWSG. All rights reserved.</span><span>24/7 Operations support</span></div></footer>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script src="js/main.js" defer></script>
 </body>
 </html>
