@@ -32,25 +32,6 @@ document.documentElement.classList.add('js');
     }
   }
 
-  /* ---------- Dark mode ---------- */
-  var themeBtn = $('#themeBtn');
-  function applyTheme(dark) {
-    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
-    if (themeBtn) {
-      themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-      themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-    }
-    var meta = $('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', dark ? '#14110C' : '#FFC61A');
-  }
-  var saved = store.get('pwsg-theme');
-  var startDark = saved ? saved === 'dark' : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
-  applyTheme(startDark);
-  if (themeBtn) themeBtn.addEventListener('click', function () {
-    var dark = root.getAttribute('data-theme') !== 'dark';
-    applyTheme(dark); store.set('pwsg-theme', dark ? 'dark' : 'light');
-  });
-
   /* ---------- Mobile menu ---------- */
   var menuBtn = $('#menuBtn'), menu = $('#menu');
   function setMenu(open) {
